@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Plus, Trash2, Save } from 'lucide-vue-next'
+import { Save } from 'lucide-vue-next'
 import { useSiteSettings } from '../composables/useSiteSettings'
 import AdminMail from '../components/AdminMail.vue'
 import AdminDataTransfer from '../components/AdminDataTransfer.vue'
 import ImageField from '../components/media/ImageField.vue'
+import NavigationSettings from '../components/NavigationSettings.vue'
+
 const { form, dirty, busy, error, save, refreshForm } = useSiteSettings()
 </script>
 <template>
@@ -85,44 +87,7 @@ const { form, dirty, busy, error, save, refreshForm } = useSiteSettings()
             </label>
           </div>
         </section>
-        <section class="content-panel settings-section">
-          <h2>Navigation</h2>
-          <div
-            v-for="(item, i) in form.navigation"
-            :key="i"
-            class="navigation-row"
-          >
-            <input
-              v-model="item.label"
-              placeholder="Name"
-              :aria-label="`Navigation ${i + 1} label`"
-              required
-            />
-            <input
-              v-model="item.url"
-              placeholder="URL"
-              :aria-label="`Navigation ${i + 1} URL`"
-              required
-            />
-            <button
-              type="button"
-              class="icon-button"
-              :aria-label="`Remove navigation item ${i + 1}`"
-              @click="form.navigation.splice(i, 1)"
-            >
-              <Trash2 :size="16" />
-            </button>
-          </div>
-          <button
-            v-if="form.navigation.length < 10"
-            type="button"
-            class="text-button"
-            @click="form.navigation.push({ label: '', url: '' })"
-          >
-            <Plus :size="16" />
-            Add navigation item
-          </button>
-        </section>
+        <NavigationSettings v-model="form.navigation" />
         <button
           class="button-primary"
           :disabled="busy"

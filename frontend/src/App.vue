@@ -49,13 +49,19 @@ function isInternal(url: string): boolean {
       class="blog-footer"
       :inert="menu || searching ? true : undefined"
     >
-      <RouterLink to="/">{{ site.title }}</RouterLink>
-      <span>© {{ new Date().getFullYear() }}</span>
-      <div>
+      <p class="footer-stack">
+        Powered by
+        <a href="https://fastapi.tiangolo.com/">FastAPI</a>
+        and
+        <a href="https://vuejs.org/">Vue 3</a>
+        on
+        <a href="https://www.docker.com/">Docker</a>
+      </p>
+      <nav aria-label="Footer navigation">
         <RouterLink to="/archive/">Archive</RouterLink>
         <RouterLink to="/tags/">Tags</RouterLink>
         <a href="/rss/">RSS</a>
-      </div>
+      </nav>
     </footer>
     <div
       v-if="menu"

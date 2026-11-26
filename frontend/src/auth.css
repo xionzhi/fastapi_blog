@@ -110,9 +110,6 @@
 .admin .editor-options .button-secondary {
   white-space: normal;
 }
-.admin .navigation-row .icon-button {
-  min-width: 25px;
-}
 @media (max-width: 600px) {
   .admin .editor-actions .button-primary,
   .admin .editor-actions .button-secondary {

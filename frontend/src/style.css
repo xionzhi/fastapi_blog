@@ -391,7 +391,7 @@ h4 {
   justify-content: center;
   min-height: 42px;
   gap: 12px;
-  margin: 30px auto 70px;
+  margin: 30px auto 42px;
 }
 .blog-pagination .older-posts,
 .blog-pagination .newer-posts {
@@ -406,14 +406,15 @@ h4 {
 .blog-footer {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   max-width: 1100px;
-  margin: 20px auto 0;
-  padding: 30px 40px;
-  border-top: 1px solid #f0f2f3;
-  color: var(--muted);
+  margin: 16px auto 0;
+  padding: 18px 40px 14px;
+  color: #bbc7cc;
   font:
-    11px 'Open Sans',
+    11px/1.6 'Open Sans',
     sans-serif;
 }
 .blog-footer a {
@@ -421,12 +422,25 @@ h4 {
   text-decoration: none;
 }
 .blog-footer a:hover {
-  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.blog-footer > div {
+.blog-footer .footer-stack {
+  margin: 0;
+}
+.blog-footer .footer-stack a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.blog-footer .footer-stack a:hover {
+  text-decoration-color: currentColor;
+}
+.blog-footer nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 22px;
-  margin-left: auto;
 }
 .drawer-backdrop {
   position: fixed;
@@ -1869,12 +1883,6 @@ h4 {
 .settings-fields .wide {
   grid-column: 1/-1;
 }
-.navigation-row {
-  display: grid;
-  grid-template-columns: 1fr 2fr 35px;
-  gap: 12px;
-  margin-bottom: 15px;
-}
 .settings-section > .text-button {
   color: var(--green);
   font-size: 11px;
@@ -2138,7 +2146,7 @@ h4 {
   }
   .blog-pagination {
     width: 85%;
-    margin: 20px auto 45px;
+    margin: 20px auto 28px;
   }
   .blog-pagination .older-posts,
   .blog-pagination .newer-posts {
@@ -2149,11 +2157,11 @@ h4 {
     font-size: 10px;
   }
   .blog-footer {
-    padding: 25px 22px;
-    flex-wrap: wrap;
-    font-size: 10px;
+    padding: 16px 22px 12px;
+    flex-direction: column;
+    align-items: flex-start;
   }
-  .blog-footer > div {
+  .blog-footer nav {
     gap: 14px;
   }
   .article-head.no-cover {
@@ -2495,17 +2503,6 @@ h4 {
   }
   .settings-section {
     padding: 20px 18px;
-  }
-  .navigation-row {
-    grid-template-columns: 1fr 1.8fr 25px;
-    gap: 7px;
-  }
-  .navigation-row > input {
-    font-size: 10px !important;
-    padding: 8px !important;
-  }
-  .navigation-row button {
-    padding: 4px;
   }
   .settings-section h2 {
     font-size: 15px;
